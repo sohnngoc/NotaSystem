@@ -1,0 +1,300 @@
+.container {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.heading {
+  font-size: var(--text-xl, 1.5rem);
+  font-weight: 700;
+  color: var(--color-text, #111);
+  margin: 0;
+}
+
+.subheading {
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--color-text-muted, #666);
+  margin: 0.25rem 0 0;
+}
+
+.placeholder,
+.placeholderTitle,
+.placeholderNote {
+  /* legacy selectors kept for compatibility */
+  display: none;
+}
+
+/* ─── Metrics grid ───────────────────────────────────────────────── */
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg, 0.75rem);
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  border: 1px solid transparent;
+}
+
+.metricCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+
+.metricIcon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.metricLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ─── Quick links ────────────────────────────────────────────────── */
+
+.quickLinks {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.quickLink {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text, #111);
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.quickLink:hover {
+  background: hsl(220 80% 97%);
+  border-color: hsl(220 70% 75%);
+  color: hsl(220 70% 40%);
+}
+
+.quickLinkIcon {
+  font-size: 1rem;
+}
+
+/* ─── Columns ────────────────────────────────────────────────────── */
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Section ────────────────────────────────────────────────────── */
+
+.section {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-lg, 0.75rem);
+  overflow: hidden;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  background: var(--color-surface-alt, #f9fafb);
+}
+
+.sectionTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text, #111);
+}
+
+.sectionLink {
+  font-size: 0.8rem;
+  color: hsl(220 70% 50%);
+  text-decoration: none;
+}
+
+.sectionLink:hover {
+  text-decoration: underline;
+}
+
+/* ─── Table ──────────────────────────────────────────────────────── */
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.table th {
+  padding: 0.5rem 0.85rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--color-text-muted, #666);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-surface-alt, #f9fafb);
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.table td {
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  color: var(--color-text, #111);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+.table tbody tr:hover {
+  background: hsl(220 30% 98%);
+}
+
+.codeLink {
+  font-weight: 600;
+  color: hsl(220 80% 45%);
+  text-decoration: none;
+  font-family: monospace;
+  font-size: 0.82rem;
+}
+
+.codeLink:hover {
+  text-decoration: underline;
+}
+
+.emptyCell {
+  padding: 2rem !important;
+  text-align: center;
+  color: var(--color-text-muted, #666);
+}
+
+/* ─── Overdue ────────────────────────────────────────────────────── */
+
+.emptySection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1rem;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #666);
+}
+
+.overdueList {
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.overdueCard {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  background: hsl(38 80% 97%);
+  border: 1px solid hsl(38 65% 80%);
+  border-radius: var(--radius-md, 0.5rem);
+  text-decoration: none;
+  color: var(--color-text, #111);
+  transition: all 0.15s;
+}
+
+.overdueCard:hover {
+  background: hsl(38 80% 93%);
+  transform: translateX(2px);
+}
+
+.overdueCode {
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: hsl(38 65% 30%);
+}
+
+.overdueParty {
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin: 0.15rem 0;
+}
+
+.overdueAction {
+  font-size: 0.75rem;
+  color: hsl(220 55% 45%);
+  font-style: italic;
+}
+
+.overdueDue {
+  font-size: 0.75rem;
+  color: hsl(0 60% 45%);
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────── */
+
+.btnPrimary {
+  padding: 0.55rem 1.1rem;
+  background: hsl(220 80% 50%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.btnPrimary:hover {
+  background: hsl(220 80% 42%);
+}

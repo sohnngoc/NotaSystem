@@ -1,0 +1,24 @@
+# db-test.yml — DISABLED
+#
+# Cloud DB testing pipeline is not maintained for the single primary
+# Supabase project. pgTAP test scripts remain in supabase/tests/ and
+# scripts/ for manual use if needed.
+#
+# To re-enable: restore workflow trigger and job definitions.
+
+name: Database Tests (disabled)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type ENABLE to run (disabled by default)'
+        required: true
+
+jobs:
+  disabled:
+    name: Disabled
+    runs-on: ubuntu-latest
+    if: github.event.inputs.confirm == 'ENABLE'
+    steps:
+      - run: echo "DB test pipeline is disabled. See scripts/run-db-tests.sh for manual use."

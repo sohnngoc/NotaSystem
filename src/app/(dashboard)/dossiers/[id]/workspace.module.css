@@ -1,0 +1,838 @@
+/* ─── Workspace root ────────────────────────────────────────────── */
+
+.workspace {
+  padding: 1.25rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────── */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-text-muted, #666);
+}
+
+.breadcrumbLink {
+  color: hsl(220 70% 50%);
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover {
+  text-decoration: underline;
+}
+.breadcrumbSep {
+  color: var(--color-text-muted, #999);
+}
+.breadcrumbCurrent {
+  font-weight: 500;
+  color: var(--color-text, #111);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  flex: 1;
+}
+
+.dossierCodeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.dossierCode {
+  font-family: monospace;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: hsl(220 80% 35%);
+  margin: 0;
+}
+
+.overdueBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  background: hsl(38 80% 90%);
+  color: hsl(38 70% 28%);
+  border-radius: 9999px;
+  border: 1px solid hsl(38 65% 70%);
+}
+
+.fastServiceBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  background: hsl(250 70% 92%);
+  color: hsl(250 60% 35%);
+  border-radius: 9999px;
+  border: 1px solid hsl(250 60% 75%);
+}
+
+.headerMeta {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #666);
+  margin-top: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.transitionBtn {
+  padding: 0.45rem 0.85rem;
+  background: hsl(220 80% 50%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+  white-space: nowrap;
+}
+
+.transitionBtn:hover:not(:disabled) {
+  background: hsl(220 80% 42%);
+  transform: translateY(-1px);
+}
+
+.transitionBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loadingText {
+  font-size: 0.82rem;
+  color: var(--color-text-muted, #666);
+}
+
+/* ─── Workflow banner ────────────────────────────────────────────── */
+
+.workflowBanner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.85rem 1.1rem;
+  background: hsl(220 50% 97%);
+  border: 1px solid hsl(220 50% 88%);
+  border-radius: var(--radius-lg, 0.75rem);
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.bannerLeft,
+.bannerRight {
+  flex: 1;
+  min-width: 180px;
+}
+
+.bannerLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: hsl(220 40% 55%);
+  margin-bottom: 0.2rem;
+}
+
+.bannerValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: hsl(220 60% 30%);
+}
+
+.bannerNote {
+  font-size: 0.8rem;
+  color: hsl(38 65% 35%);
+  background: hsl(38 80% 94%);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm, 0.375rem);
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────── */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-lg, 0.75rem);
+  overflow: hidden;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  background: var(--color-surface-alt, #f9fafb);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #666);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--color-text, #111);
+  background: var(--color-surface, #fff);
+}
+.tabActive {
+  color: hsl(220 80% 50%);
+  border-bottom-color: hsl(220 80% 50%);
+  background: var(--color-surface, #fff);
+}
+
+.tabContent {
+  padding: 1.25rem;
+}
+
+/* ─── Overview grid ──────────────────────────────────────────────── */
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.infoField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.infoFieldFull {
+  grid-column: 1 / -1;
+}
+
+.infoLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted, #666);
+}
+
+.infoValue {
+  font-size: 0.9rem;
+  color: var(--color-text, #111);
+  font-weight: 500;
+}
+
+.infoMono {
+  font-family: monospace;
+  font-weight: 700;
+}
+.infoHighlight {
+  color: hsl(220 80% 40%);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.infoDanger {
+  color: hsl(0 65% 45%);
+  font-weight: 700;
+}
+
+/* ─── Parties ────────────────────────────────────────────────────── */
+
+.partiesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.partyCard {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  background: var(--color-surface-alt, #f9fafb);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+.partyOrder {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background: hsl(220 70% 90%);
+  color: hsl(220 60% 35%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.partyName {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.1rem;
+}
+.partyRole {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(220 60% 45%);
+  margin-bottom: 0.15rem;
+}
+
+.partyMeta {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #666);
+}
+
+/* ─── Checklist ──────────────────────────────────────────────────── */
+
+.checklistSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checklistProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted, #666);
+}
+
+.progressBar {
+  flex: 1;
+  height: 6px;
+  background: hsl(220 15% 92%);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: hsl(140 60% 48%);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.checklistList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.checklistItem {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--color-surface, #fff);
+}
+
+.checklistItemReceived {
+  background: hsl(140 40% 97%);
+  border-color: hsl(140 45% 80%);
+}
+
+.checklistCheck {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: hsl(140 55% 40%);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.checklistName {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.checklistDesc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #666);
+  margin-top: 0.15rem;
+}
+.checklistNote {
+  font-size: 0.75rem;
+  color: hsl(38 65% 35%);
+  margin-top: 0.15rem;
+}
+.checklistVerified {
+  font-size: 0.72rem;
+  color: hsl(140 55% 35%);
+  margin-top: 0.2rem;
+  font-style: italic;
+}
+
+.checklistStatus {
+  margin-left: auto;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+/* ─── Tasks ──────────────────────────────────────────────────────── */
+
+.tasksSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.taskGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.taskGroupTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted, #666);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.taskCard {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--color-surface, #fff);
+}
+
+.taskCardDimmed {
+  opacity: 0.6;
+}
+.taskCardLeft {
+  flex: 1;
+}
+
+.taskTitle {
+  font-weight: 500;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.workflowTaskBadge {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  background: hsl(250 60% 92%);
+  color: hsl(250 55% 40%);
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.taskDesc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #666);
+  margin-top: 0.15rem;
+}
+.taskMeta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #666);
+  margin-top: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Fees ───────────────────────────────────────────────────────── */
+
+.feesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ─── History ────────────────────────────────────────────────────── */
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.historyList::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border, #e5e7eb);
+}
+
+.historyItem {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.historyDot {
+  position: absolute;
+  left: -1.5rem;
+  top: 1rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: hsl(220 70% 55%);
+  border: 2px solid var(--color-surface, #fff);
+  box-shadow: 0 0 0 2px hsl(220 60% 75%);
+}
+
+.historyContent {
+  flex: 1;
+}
+.historyTransition {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.historyActor {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #666);
+}
+.historyReason {
+  font-size: 0.78rem;
+  color: hsl(38 65% 35%);
+  font-style: italic;
+  margin-top: 0.1rem;
+}
+.historyTime {
+  font-size: 0.72rem;
+  color: var(--color-text-muted, #999);
+  margin-top: 0.2rem;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebarSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebarCard {
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-lg, 0.75rem);
+  padding: 0.9rem 1rem;
+}
+
+.sidebarCardTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted, #666);
+  margin: 0 0 0.6rem;
+}
+
+.assignmentRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  margin-bottom: 0.3rem;
+}
+
+.assignLabel {
+  color: var(--color-text-muted, #666);
+}
+.assignValue {
+  font-weight: 500;
+  color: var(--color-text, #111);
+}
+
+.sidebarTaskItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+}
+
+.sidebarTaskDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: hsl(220 70% 55%);
+  flex-shrink: 0;
+}
+
+.sidebarTaskTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blockerText {
+  font-size: 0.82rem;
+  color: hsl(38 65% 30%);
+  margin: 0;
+  font-style: italic;
+}
+
+/* ─── Dialog ─────────────────────────────────────────────────────── */
+
+.dialogOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.dialog {
+  background: var(--color-surface, #fff);
+  border-radius: var(--radius-lg, 0.75rem);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.2);
+}
+
+.dialogTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--color-text, #111);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text, #111);
+}
+
+.required {
+  color: hsl(0 65% 50%);
+}
+
+.textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.875rem;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #111);
+  resize: vertical;
+  font-family: inherit;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: hsl(220 80% 55%);
+  box-shadow: 0 0 0 3px hsl(220 80% 55% / 0.12);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.suggestionChip {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+  background: hsl(38 80% 93%);
+  border: 1px solid hsl(38 65% 75%);
+  color: hsl(38 65% 28%);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.suggestionChip:hover {
+  background: hsl(38 80% 85%);
+}
+
+.btnCancel {
+  padding: 0.45rem 0.9rem;
+  background: none;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: var(--color-text, #111);
+}
+
+.btnCancel:hover {
+  background: var(--color-surface-alt, #f9fafb);
+}
+
+.btnConfirm {
+  padding: 0.45rem 1rem;
+  background: hsl(220 80% 50%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btnConfirm:hover:not(:disabled) {
+  background: hsl(220 80% 42%);
+}
+.btnConfirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Feedback banners ───────────────────────────────────────────── */
+
+.errorBanner {
+  padding: 0.4rem 0.7rem;
+  background: hsl(0 65% 96%);
+  border: 1px solid hsl(0 55% 80%);
+  border-radius: var(--radius-md, 0.5rem);
+  color: hsl(0 55% 35%);
+  font-size: 0.8rem;
+  font-weight: 500;
+  max-width: 320px;
+}
+
+.successBanner {
+  padding: 0.4rem 0.7rem;
+  background: hsl(140 55% 93%);
+  border: 1px solid hsl(140 50% 75%);
+  border-radius: var(--radius-md, 0.5rem);
+  color: hsl(140 50% 28%);
+  font-size: 0.8rem;
+  font-weight: 500;
+  max-width: 320px;
+}
+
+/* ─── Empty tab ──────────────────────────────────────────────────── */
+
+.emptyTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.emptyTabIcon {
+  font-size: 2rem;
+  line-height: 1;
+}
+.emptyTabMessage {
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #666);
+  margin: 0;
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────── */
+
+.textSuccess {
+  color: hsl(140 55% 35%);
+  font-weight: 500;
+}
+.textWarning {
+  color: hsl(38 70% 35%);
+  font-weight: 500;
+}
+.textDanger {
+  color: hsl(0 65% 45%);
+  font-weight: 600;
+}
+.textMuted {
+  color: var(--color-text-muted, #666);
+}

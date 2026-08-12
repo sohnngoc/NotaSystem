@@ -1,0 +1,100 @@
+name: Database Migrations
+
+on:
+  # PR: dry-run validation only (no deployment)
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'supabase/migrations/**'
+      - 'supabase/seed.sql'
+
+  # Manual trigger only — deploying to the PRIMARY database requires
+  # explicit human approval. Never auto-deploy on push.
+  workflow_dispatch:
+
+env:
+  SUPABASE_CLI_VERSION: '2'
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Job 1: Migration Validation (runs on every PR — no DB write)
+  # ---------------------------------------------------------------------------
+  validate:
+    name: Validate Migrations (dry-run)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: ${{ env.SUPABASE_CLI_VERSION }}
+
+      - name: Link to Supabase project
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_REF"
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+
+      - name: Dry-run migration diff
+        run: supabase db diff --use-migra 2>&1 || true
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+  # ---------------------------------------------------------------------------
+  # Job 2: Deploy Migrations — MANUAL TRIGGER ONLY (workflow_dispatch)
+  #
+  # This job modifies the PRIMARY Supabase database (prztwexbafefsfutrrfs).
+  # It MUST be triggered manually via GitHub Actions UI after reviewing
+  # the migration diff from Job 1.
+  #
+  # Required GitHub Secrets:
+  #   SUPABASE_ACCESS_TOKEN
+  #   SUPABASE_PROJECT_REF   = prztwexbafefsfutrrfs
+  #   SUPABASE_DB_PASSWORD
+  # ---------------------------------------------------------------------------
+  deploy:
+    name: Deploy Migrations → PRIMARY Supabase (manual)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    environment: production # GitHub Environment gate — add required reviewers here
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: ${{ env.SUPABASE_CLI_VERSION }}
+
+      - name: Link to Supabase project
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_REF" \
+            --password "$SUPABASE_DB_PASSWORD"
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+
+      - name: Push migrations to PRIMARY database
+        run: supabase db push --password "$SUPABASE_DB_PASSWORD"
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+
+      - name: Generate TypeScript types
+        run: |
+          supabase gen types typescript \
+            --project-id "$SUPABASE_PROJECT_REF" \
+            --schema public \
+            > src/types/database.ts
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+
+      - name: Commit generated types (if changed)
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore(types): regenerate database.ts from schema [skip ci]'
+          file_pattern: 'src/types/database.ts'

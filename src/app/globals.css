@@ -1,0 +1,90 @@
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── CSS Design Tokens ─────────────────────────────────────────────────────── */
+/* Per SYSTEM_ARCHITECTURE.md §2: CSS Modules + design tokens */
+
+:root {
+  /* Font */
+  --font-inter: 'Inter', system-ui, sans-serif;
+
+  /* Colors — primitive palette */
+  --color-blue-50: #eff6ff;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-400: #9ca3af;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-white: #ffffff;
+  --color-red-600: #dc2626;
+  --color-green-600: #16a34a;
+  --color-yellow-500: #eab308;
+
+  /* Semantic tokens */
+  --color-bg: var(--color-gray-50);
+  --color-surface: var(--color-white);
+  --color-border: var(--color-gray-200);
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-600);
+  --color-text-muted: var(--color-gray-400);
+  --color-accent: var(--color-blue-600);
+  --color-accent-hover: var(--color-blue-700);
+  --color-sidebar-bg: var(--color-gray-800);
+  --color-sidebar-text: var(--color-gray-100);
+  --color-sidebar-text-muted: var(--color-gray-400);
+  --color-sidebar-hover: var(--color-gray-700);
+  --color-sidebar-active: var(--color-blue-600);
+
+  /* Spacing */
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+
+  /* Typography */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-inter);
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
