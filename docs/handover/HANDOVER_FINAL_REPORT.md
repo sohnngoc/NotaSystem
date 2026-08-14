@@ -46,7 +46,7 @@ SOURCE SNAPSHOT = PASS
 SOURCE TAG = `phase-2-complete`
 
 DISTRIBUTION PACKAGE = `/Users/panya/Documents/NotaSys_Developer_Handover_2026-08-14.zip`
-SHA256 = `2e20fbbb7546c867984286bcbff83da9af1a3816970b02d8ba124add403e22b2`
+SHA256 = `662e454803b012d9784078f620de0c69622a17e11731cb63a3752b64717012e2`
 
 SECRET SCAN = PASS (0 secrets exposed)
 FORMAT = PASS (100% formatted with Prettier)
